@@ -1,14 +1,19 @@
 {{- if gt (len hugo.Sites) 1 }}
 {{- $page := . }}
-<ul class="langs" aria-label="{{ i18n `languages` }}">
-  {{- range hugo.Sites }}
-  {{- $l := .Language }}
-  {{- $target := . }}
-  {{- $href := .Home.RelPermalink }}
-  {{- with where $page.AllTranslations "Language.Lang" $l.Lang }}{{ $href = (index . 0).RelPermalink }}{{ end }}
-  {{- $current := eq $l.Lang site.Language.Lang }}
-  {{- $aria := cond $current `true` `false` }}
-  <li><a class="langs__link" href="{{ $href }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}" aria-current="{{ $aria }}">{{ $l.Label }}</a></li>
-  {{- end }}
-</ul>
+{{- $glyphs := dict "zh" "中" "zh-tw" "中" "zh-hant" "中" "zh-cn" "简" "ja" "日" "ko" "한" "en" "EN" }}
+{{- $here := site.Language }}
+{{- $hereShort := site.Params.short | default (index $glyphs (lower $here.Lang)) | default (upper $here.Lang) }}
+<details class="lang" data-lang>
+  <summary class="chip lang__chip" aria-label="{{ i18n `languages` }}: {{ $here.Label }}"><span lang="{{ $here.Locale }}" aria-hidden="true">{{ $hereShort }}</span></summary>
+  <ul class="lang__menu" role="list">
+    {{- range hugo.Sites }}
+    {{- $l := .Language }}
+    {{- $short := .Params.short | default (index $glyphs (lower $l.Lang)) | default (upper $l.Lang) }}
+    {{- $href := .Home.RelPermalink }}
+    {{- with where $page.AllTranslations "Language.Lang" $l.Lang }}{{ $href = (index . 0).RelPermalink }}{{ end }}
+    {{- $aria := cond (eq $l.Lang $here.Lang) `true` `false` }}
+    <li><a class="lang__item" href="{{ $href }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}" aria-current="{{ $aria }}"><span class="lang__mark" aria-hidden="true">{{ $short }}</span><span class="lang__name">{{ $l.Label }}</span></a></li>
+    {{- end }}
+  </ul>
+</details>
 {{- end }}

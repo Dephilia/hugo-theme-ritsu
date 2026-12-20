@@ -22,6 +22,29 @@ function initModeToggle() {
   }
 }
 
+function initLangMenu() {
+  for (const menu of document.querySelectorAll("[data-lang]")) {
+    const summary = menu.querySelector("summary");
+    const close = (refocus) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (refocus) summary.focus();
+    };
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target)) close(false);
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close(true);
+      }
+    });
+    menu.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) close(false);
+    });
+  }
+}
+
 function normalise(text) {
   return (text || "").toLowerCase().normalize("NFKC");
 }
@@ -317,5 +340,6 @@ function initGallery() {
 }
 
 initModeToggle();
+initLangMenu();
 initSearch();
 initGallery();

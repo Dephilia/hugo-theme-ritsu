@@ -1,7 +1,11 @@
 {{ define "main" }}
 {{- $c := partial "cover.html" . }}
 {{- $lu := partial "ritsu-month.html" .Date }}
-<article class="piece container">
+{{- $isGallery := .HasShortcode "gallery" }}
+{{- $portrait := and $c.img $c.portrait (not $isGallery) }}
+{{- $pclass := cond $portrait "piece container piece--portrait" "piece container" }}
+<article class="{{ $pclass }}">
+  <div class="piece__top">
   <header class="piece__head">
     {{- if site.Params.ShowBreadCrumbs }}
     <ol class="crumbs" aria-label="{{ i18n `crumbs` }}">
@@ -14,16 +18,17 @@
     <p class="piece__meta">
       <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006.01.02" }}</time>
       <span class="measure__lu">{{ $lu }}</span>
-      {{- if site.Params.ShowReadingTime }}<span>{{ i18n "readingTime" .ReadingTime }}</span>{{ end }}
+      {{- if $isGallery }}{{ with .Resources.ByType "image" }}<span>{{ i18n "galleryCount" (len .) }}</span>{{ end }}{{ else if site.Params.ShowReadingTime }}<span>{{ i18n "readingTime" .ReadingTime }}</span>{{ end }}
       {{- with .Params.updated }}<span>{{ i18n "updatedOn" }} <time datetime="{{ time.Format `2006-01-02` . }}">{{ time.Format "2006.01.02" . }}</time></span>{{ end }}
     </p>
     {{- end }}
   </header>
 
+  {{- if not $isGallery }}
   {{- with $c.img }}
   {{- if $c.portrait }}
-  <figure class="kakejiku">
-    {{ partial "picture.html" (dict "img" . "alt" $c.alt "sizes" "(min-width: 40rem) 420px, 90vw" "widths" (slice 420 840) "eager" true) }}
+  <figure class="piece__portrait">
+    {{ partial "picture.html" (dict "img" . "alt" $c.alt "sizes" "(min-width: 52rem) 40vw, 100vw" "widths" (slice 480 800 1200) "eager" true) }}
   </figure>
   {{- else }}
   <figure class="piece__cover">
@@ -31,8 +36,10 @@
   </figure>
   {{- end }}
   {{- end }}
+  {{- end }}
+  </div>
 
-  {{- if and (.Param "showtoc") (gt (len .TableOfContents) 80) }}
+  {{- if and (.Param "showtoc") (gt (len (findRE "<li>" .TableOfContents)) 2) }}
   {{- if .Param "tocopen" }}
   <details class="toc" open><summary>{{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>
   {{- else }}

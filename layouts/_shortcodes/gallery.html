@@ -1,13 +1,14 @@
 {{- /* 綴 gallery: justified rows built from each photo's real ratio, a same-page viewer on top.
-   Params: match (glob over the page bundle, default every image), cover (true to keep the cover in the set). */ -}}
+   Params: match (glob over the page bundle, default every image), cover ("false" to leave the cover out; by default it leads the set). */ -}}
 {{- $match := .Get "match" | default "**.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}" -}}
-{{- $keepCover := eq (.Get "cover") "true" -}}
+{{- $keepCover := ne (.Get "cover") "false" -}}
 {{- $cover := "" -}}
 {{- with .Page.Params.cover }}{{ if reflect.IsMap . }}{{ $cover = .image }}{{ else }}{{ $cover = . }}{{ end }}{{ end -}}
 {{- $imgs := slice -}}
 {{- range .Page.Resources.Match $match -}}
-  {{- if or $keepCover (ne .Name $cover) }}{{ $imgs = $imgs | append . }}{{ end -}}
+  {{- if ne .Name $cover }}{{ $imgs = $imgs | append . }}{{ end -}}
 {{- end -}}
+{{- if $keepCover }}{{ with $cover }}{{ with $.Page.Resources.Get . }}{{ $imgs = slice . | append $imgs }}{{ end }}{{ end }}{{ end -}}
 {{- $n := len $imgs -}}
 {{- $gid := printf "g%d" .Ordinal -}}
 {{- $rules := slice -}}
@@ -39,7 +40,7 @@
     {{- $rules = $rules | append (printf "#%s{--r:%.4f;flex-grow:%.2f}" $pid $ratio (mul $ratio 100)) }}
     <li class="tsuzuri__item" id="{{ $pid }}">
       <a class="tsuzuri__link" href="#{{ $pid }}" data-full="{{ $big.RelPermalink }}" data-w="{{ $big.Width }}" data-h="{{ $big.Height }}" data-thumb="{{ $thumb.RelPermalink }}" data-caption="{{ $caption }}" data-exif="{{ $exif }}" data-index="{{ $i }}" aria-label="{{ i18n `galleryOpen` }} {{ add $i 1 }} / {{ $n }}{{ with $alt }}: {{ . }}{{ end }}">
-        {{ partial "picture.html" (dict "img" $img "alt" $alt "sizes" "(min-width: 64rem) 34vw, (min-width: 40rem) 50vw, 100vw" "widths" (slice 480 800 1200) "eager" false "class" "tsuzuri__img") }}
+        {{ partial "picture.html" (dict "img" $img "alt" $alt "sizes" "(min-width: 64rem) 34vw, (min-width: 40rem) 50vw, 100vw" "widths" (slice 480 800 1200) "eager" (lt $i 3) "class" "tsuzuri__img") }}
       </a>
     </li>
     {{- end }}

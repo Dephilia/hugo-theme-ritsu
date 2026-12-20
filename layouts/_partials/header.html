@@ -10,13 +10,16 @@
         {{- range site.Menus.main }}
         {{- $active := or ($current.IsMenuCurrent "main" .) (eq (strings.TrimSuffix "/" $current.RelPermalink) (strings.TrimSuffix "/" (.URL | relLangURL))) }}
         {{- $aria := cond $active `page` `false` }}
-        <li><a class="nav__link" href="{{ .URL | relLangURL }}" aria-current="{{ $aria }}">{{ .Name }}</a></li>
+        {{- $cls := cond (eq .URL "/") "nav__item nav__item--home" "nav__item" }}
+        <li class="{{ $cls }}"><a class="nav__link" href="{{ .URL | relLangURL }}" aria-current="{{ $aria }}">{{ .Name }}</a></li>
         {{- end }}
       </ul>
+    </nav>
+    <div class="tools">
       {{ partial "lang-switch.html" . }}
-      <button class="mode" type="button" data-mode-toggle aria-label="{{ i18n `toggleMode` }}">
+      <button class="chip mode" type="button" data-mode-toggle aria-label="{{ i18n `toggleMode` }}">
         <span class="mode__day" aria-hidden="true">晝</span><span class="mode__night" aria-hidden="true">夜</span>
       </button>
-    </nav>
+    </div>
   </div>
 </header>
