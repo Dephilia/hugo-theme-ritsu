@@ -6,7 +6,7 @@
     </header>
     <form class="seek" role="search" action="{{ `/search/` | relLangURL }}" data-search data-t-loading="{{ i18n `searchLoading` }}" data-t-failed="{{ i18n `searchFailed` }}" data-t-found="{{ i18n `searchFound` }}" data-t-none="{{ i18n `searchNone` }}" data-index="{{ partial `search-index.html` . }}">
       <label class="seek__label" for="seek-q">{{ i18n "searchLabel" }}</label>
-      <input class="seek__input" id="seek-q" name="q" type="search" autocomplete="off" placeholder="{{ .Params.placeholder | default `` }}">
+      <input class="seek__input" id="seek-q" name="q" type="search" autocomplete="off" placeholder="{{ .Params.placeholder | default (i18n `searchPlaceholder`) }}">
       <p class="seek__status" role="status" aria-live="polite" data-search-status>
         <noscript>{{ i18n "searchNoJS" }}<a href="{{ `/archives/` | relLangURL }}">{{ i18n "searchNoJSLink" }}</a></noscript>
       </p>
