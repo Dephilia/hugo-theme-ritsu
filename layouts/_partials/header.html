@@ -1,0 +1,21 @@
+<header class="masthead">
+  <div class="container masthead__row">
+    <a class="wordmark" href="{{ `/` | relLangURL }}" aria-label="{{ site.Title }}, 首頁">
+      <span class="seal" aria-hidden="true">律</span>
+      <span class="wordmark__name">{{ site.Title }}</span>
+    </a>
+    <nav class="nav" aria-label="主選單">
+      <ul class="nav__list">
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+        {{- $active := or ($current.IsMenuCurrent "main" .) (eq (strings.TrimSuffix "/" $current.RelPermalink) (strings.TrimSuffix "/" (.URL | relLangURL))) }}
+        {{- $aria := cond $active `page` `false` }}
+        <li><a class="nav__link" href="{{ .URL | relLangURL }}" aria-current="{{ $aria }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      <button class="mode" type="button" data-mode-toggle aria-label="切換明暗">
+        <span class="mode__day" aria-hidden="true">晝</span><span class="mode__night" aria-hidden="true">夜</span>
+      </button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+{{- /* dict: pages, final (bool: this list reaches the last post), label */ -}}
+{{- $pages := .pages -}}
+{{- $n := len $pages -}}
+{{- $final := .final -}}
+<ol class="score" aria-label="{{ .label | default `文章` }}">
+  {{- $prevYear := "" }}
+  {{- range $i, $p := $pages }}
+  {{- $y := $p.Date.Format "2006" }}
+  {{- $mark := cond (ne $y $prevYear) $y "" }}
+  {{- $prevYear = $y }}
+  {{ partial "measure.html" (dict "page" $p "mark" $mark "final" (and $final (eq (add $i 1) $n)) "eager" (lt $i 2)) }}
+  {{- end }}
+</ol>

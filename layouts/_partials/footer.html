@@ -1,0 +1,17 @@
+<footer class="colophon">
+  <div class="container colophon__row">
+    <p class="colophon__mark"><span class="seal seal--small" aria-hidden="true">律</span>&copy; {{ site.Params.since }} 至 {{ now.Year }} {{ site.Title }}</p>
+    <ul class="colophon__links">
+      {{- if site.Params.license }}
+      <li><a rel="license external nofollow noopener" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></li>
+      {{- end }}
+      {{- if site.Params.privacy }}
+      <li><a href="{{ `/privacy/` | relLangURL }}">Privacy Policy</a></li>
+      {{- end }}
+      {{- with site.Params.linkTree }}
+      <li><a href="{{ . }}" rel="me noopener">所有連結</a></li>
+      {{- end }}
+      <li><a href="{{ `/index.xml` | relLangURL }}">RSS</a></li>
+    </ul>
+  </div>
+</footer>

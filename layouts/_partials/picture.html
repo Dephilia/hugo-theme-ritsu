@@ -1,0 +1,16 @@
+{{- /* dict: img, alt, sizes, widths (slice), eager (bool), class */ -}}
+{{- $img := .img -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $srcset := slice -}}
+{{- $last := "" -}}
+{{- range $widths -}}
+  {{- $w := cond (gt . $img.Width) $img.Width . -}}
+  {{- $r := $img.Resize (printf "%dx webp q78" $w) -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- $last = $r -}}
+{{- end -}}
+{{- $set := delimit (uniq $srcset) `, ` -}}
+{{- $sizes := .sizes | default `100vw` -}}
+{{- $prio := cond (.eager | default false) `high` `auto` -}}
+{{- $load := cond (.eager | default false) `eager` `lazy` -}}
+<img class="{{ .class }}" src="{{ $last.RelPermalink }}" srcset="{{ $set }}" sizes="{{ $sizes }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}" fetchpriority="{{ $prio }}" loading="{{ $load }}" decoding="async">

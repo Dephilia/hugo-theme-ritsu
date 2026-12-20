@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="container">
+  <section class="section" aria-labelledby="seek-title">
+    <header class="section__head">
+      <h1 class="section__title" id="seek-title">{{ .Title }}</h1>
+    </header>
+    <form class="seek" role="search" action="{{ `/search/` | relLangURL }}" data-search data-index="{{ partial `search-index.html` . }}">
+      <label class="seek__label" for="seek-q">標題、摘要或內文</label>
+      <input class="seek__input" id="seek-q" name="q" type="search" autocomplete="off" placeholder="{{ .Params.placeholder | default `` }}">
+      <p class="seek__status" role="status" aria-live="polite" data-search-status>
+        <noscript>搜尋需要 JavaScript，<a href="{{ `/archives/` | relLangURL }}">可改看全部的譜</a>。</noscript>
+      </p>
+      <ol class="seek__results" data-search-results></ol>
+    </form>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,6 @@
+name = "ritsu"
+license = "MIT"
+description = "律: score × gallery × 和. A Hugo theme for 浅縹れこーど."
+min_version = "0.146.0"
+[author]
+  name = "Dephilia"

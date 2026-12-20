@@ -1,0 +1,9 @@
+{{- $url := .Permalink | urlquery }}
+{{- $title := .Title | urlquery }}
+<p class="share">
+  <span>分享</span>
+  {{- range site.Params.ShareButtons }}
+  {{- if eq . "twitter" }}<a href="https://x.com/intent/tweet?text={{ $title }}&amp;url={{ $url }}" target="_blank" rel="noopener noreferrer">X</a>{{ end }}
+  {{- if eq . "linkedin" }}<a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{{ end }}
+  {{- end }}
+</p>

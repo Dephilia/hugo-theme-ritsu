@@ -1,0 +1,3 @@
+{{- /* 月令 correspondence: the twelve 律 named by the month they govern. */ -}}
+{{- $names := dict "1" "太簇" "2" "夾鐘" "3" "姑洗" "4" "仲呂" "5" "蕤賓" "6" "林鐘" "7" "夷則" "8" "南呂" "9" "無射" "10" "應鐘" "11" "黃鐘" "12" "大呂" -}}
+{{- return index $names (string (int .Month)) -}}

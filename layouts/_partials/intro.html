@@ -1,0 +1,65 @@
+{{- /* Enter animation, home only. Shown only when JS adds .intro-on before paint, so no-JS and reduced-motion visitors never see it. */ -}}
+<script>
+(function(){
+  var d=document.documentElement;
+  try{
+    if(navigator.webdriver)return;
+    if(sessionStorage.getItem("ritsu-intro"))return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    sessionStorage.setItem("ritsu-intro","1");
+  }catch(e){return}
+  d.classList.add("intro-on");
+})();
+</script>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <svg class="intro__score" viewBox="0 0 600 200" fill="none" aria-hidden="true">
+      <g class="intro__staff" stroke-linecap="round">
+        <path class="intro__line" style="--i:0" d="M20 60 H580"/>
+        <path class="intro__line" style="--i:1" d="M20 80 H580"/>
+        <path class="intro__line" style="--i:2" d="M20 100 H580"/>
+        <path class="intro__line" style="--i:3" d="M20 120 H580"/>
+        <path class="intro__line" style="--i:4" d="M20 140 H580"/>
+        <path class="intro__bar" d="M20 60 V140"/>
+        <path class="intro__bar intro__bar--end" d="M580 60 V140"/>
+      </g>
+      <g class="intro__notes">
+        <g class="intro__note" style="--i:0; --x:110px; --y:130px"><ellipse rx="9" ry="6.5" transform="rotate(-20)"/><path d="M8 -2 V-46"/></g>
+        <g class="intro__note" style="--i:1; --x:210px; --y:110px"><ellipse rx="9" ry="6.5" transform="rotate(-20)"/><path d="M8 -2 V-46"/></g>
+        <g class="intro__note" style="--i:2; --x:310px; --y:90px"><ellipse rx="9" ry="6.5" transform="rotate(-20)"/><path d="M-8 2 V46"/></g>
+        <g class="intro__note" style="--i:3; --x:410px; --y:100px"><ellipse rx="9" ry="6.5" transform="rotate(-20)"/><path d="M-8 2 V46"/></g>
+        <g class="intro__note" style="--i:4; --x:500px; --y:70px"><ellipse rx="9" ry="6.5" transform="rotate(-20)"/><path d="M-8 2 V46"/></g>
+      </g>
+    </svg>
+    <div class="intro__sheet">
+      <span class="intro__frame" style="--i:0"></span>
+      <span class="intro__frame" style="--i:1"></span>
+      <span class="intro__frame" style="--i:2"></span>
+      <span class="intro__frame" style="--i:3"></span>
+      <span class="intro__frame" style="--i:4"></span>
+    </div>
+    <div class="intro__title">
+      <span class="seal intro__seal">律</span>
+      <span class="intro__name">{{ site.Title }}</span>
+    </div>
+  </div>
+  <p class="intro__skip">輕觸或按任意鍵略過</p>
+</div>
+<script>
+(function(){
+  var d=document.documentElement,el=document.getElementById("intro");
+  if(!el)return;
+  if(!d.classList.contains("intro-on")){el.remove();return}
+  var done=false,t;
+  function end(){
+    if(done)return;done=true;clearTimeout(t);
+    ["pointerdown","keydown","wheel","touchstart"].forEach(function(n){removeEventListener(n,skip,true)});
+    el.remove();d.classList.remove("intro-on","intro-out");
+  }
+  function skip(){if(done)return;d.classList.add("intro-out");setTimeout(end,240)}
+  ["pointerdown","keydown","wheel","touchstart"].forEach(function(n){addEventListener(n,skip,{capture:true,passive:true})});
+  el.addEventListener("animationend",function(e){if(e.animationName==="intro-leave")end()});
+  t=setTimeout(end,4600);
+  addEventListener("pageshow",function(e){if(e.persisted)end()});
+})();
+</script>

@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{- $c := partial "cover.html" . }}
+{{- $lu := partial "ritsu-month.html" .Date }}
+<article class="piece container">
+  <header class="piece__head">
+    {{- if site.Params.ShowBreadCrumbs }}
+    <ol class="crumbs" aria-label="位置">
+      <li><a href="{{ `/` | relLangURL }}">首頁</a></li>
+      {{- with .Parent }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+    </ol>
+    {{- end }}
+    <h1 class="piece__title">{{ .Title }}</h1>
+    {{- if not .Params.hidemeta }}
+    <p class="piece__meta">
+      <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006.01.02" }}</time>
+      <span class="measure__lu">{{ $lu }}</span>
+      {{- if site.Params.ShowReadingTime }}<span>約 {{ .ReadingTime }} 分鐘</span>{{ end }}
+      {{- with .Params.updated }}<span>更新於 <time datetime="{{ time.Format `2006-01-02` . }}">{{ time.Format "2006.01.02" . }}</time></span>{{ end }}
+    </p>
+    {{- end }}
+  </header>
+
+  {{- with $c.img }}
+  {{- if $c.portrait }}
+  <figure class="kakejiku">
+    {{ partial "picture.html" (dict "img" . "alt" $c.alt "sizes" "(min-width: 40rem) 420px, 90vw" "widths" (slice 420 840) "eager" true) }}
+  </figure>
+  {{- else }}
+  <figure class="piece__cover">
+    {{ partial "picture.html" (dict "img" . "alt" $c.alt "sizes" "(min-width: 64rem) 960px, 100vw" "widths" (slice 640 960 1536) "eager" true) }}
+  </figure>
+  {{- end }}
+  {{- end }}
+
+  {{- if and (.Param "showtoc") (gt (len .TableOfContents) 80) }}
+  {{- if .Param "tocopen" }}
+  <details class="toc" open><summary>目次</summary>{{ .TableOfContents }}</details>
+  {{- else }}
+  <details class="toc"><summary>目次</summary>{{ .TableOfContents }}</details>
+  {{- end }}
+  {{- end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <footer class="coda">
+    {{- with .GetTerms "tags" }}
+    <ul class="tags" aria-label="標籤">
+      {{- range . }}<li><a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+    {{- if .Param "ShowShareButtons" }}{{ partial "share.html" . }}{{ end }}
+    {{- if and (.Param "ShowPostNavLinks") (eq .Type "posts") }}
+    {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+    {{- if or $prev $next }}
+    <nav class="turn" aria-label="上下篇">
+      {{- with $next }}<a href="{{ .RelPermalink }}" rel="next"><span class="turn__label">前一篇</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
+      {{- with $prev }}<a class="turn__next" href="{{ .RelPermalink }}" rel="prev"><span class="turn__label">後一篇</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
+    </nav>
+    {{- end }}
+    {{- end }}
+  </footer>
+</article>
+{{ end }}

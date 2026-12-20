@@ -1,0 +1,35 @@
+{{- /* One post as one bar of the score. dict: page, mark (year string or ""), final (bool), eager (bool) */ -}}
+{{- $p := .page -}}
+{{- $m := int ($p.Date.Format "1") -}}
+{{- $pitch := mod (add $m 1) 12 -}}
+{{- $days := ($p.Date.AddDate 0 1 (sub 0 $p.Date.Day)).Day -}}
+{{- $beat := div (float (sub $p.Date.Day 1)) (float (sub $days 1)) -}}
+{{- $lu := partial "ritsu-month.html" $p.Date -}}
+{{- $c := partial "cover.html" $p -}}
+{{- $label := printf "%s，%s" ($p.Date.Format "2006 年 1 月 2 日") $lu -}}
+{{- $iso := $p.Date.Format "2006-01-02" -}}
+{{- $noteClass := "note" -}}
+{{- if ge $pitch 6 }}{{ $noteClass = printf "%s note--down" $noteClass }}{{ end -}}
+{{- if eq $pitch 11 }}{{ $noteClass = printf "%s note--ledger" $noteClass }}{{ end -}}
+<li class="measure{{ if .final }} measure--final{{ end }}">
+  {{- with .mark }}
+  <time class="rehearsal" datetime="{{ . }}">{{ . }}</time>
+  {{- end }}
+  <div class="staff" role="img" aria-label="{{ $label }}">
+    <span class="{{ $noteClass }}" style="--pitch: {{ $pitch }}; --beat: {{ $beat }}"></span>
+  </div>
+  <a class="measure__link" href="{{ $p.RelPermalink }}">
+    <figure class="mat{{ if $c.portrait }} mat--portrait{{ end }}">
+      {{- with $c.img }}
+      {{ partial "picture.html" (dict "img" . "alt" ($c.alt | default "") "sizes" "(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" "widths" (slice 400 720 1080) "eager" $.eager "class" "mat__print") }}
+      {{- else }}
+      <span class="mat__blank" aria-hidden="true">{{ substr $p.Title 0 1 }}</span>
+      {{- end }}
+    </figure>
+    <span class="measure__meta">
+      <time datetime="{{ $iso }}">{{ $p.Date.Format "2006.01.02" }}</time>
+      <span class="measure__lu">{{ $lu }}</span>
+    </span>
+    <span class="measure__title">{{ $p.Title }}</span>
+  </a>
+</li>

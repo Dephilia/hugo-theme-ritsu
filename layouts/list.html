@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $pager := .Paginate .RegularPages }}
+<div class="container">
+  <section class="section" aria-labelledby="list-title">
+    <header class="section__head">
+      <h1 class="section__title" id="list-title">{{ .Title }}</h1>
+      <p class="section__note">{{ len .RegularPages }} 篇</p>
+    </header>
+    {{ partial "score.html" (dict "pages" $pager.Pages "final" (not $pager.HasNext) "label" .Title) }}
+    {{ partial "pager.html" $pager }}
+  </section>
+</div>
+{{ end }}

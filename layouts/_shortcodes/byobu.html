@@ -1,0 +1,23 @@
+{{- /* 屏風 gallery of the page bundle's images. Params: match (glob, default all images), panels (columns, default 4). */ -}}
+{{- $match := .Get "match" | default "*.{jpg,jpeg,png,webp,JPG,JPEG}" -}}
+{{- $panels := .Get "panels" | default 4 -}}
+{{- $imgs := .Page.Resources.Match $match -}}
+{{- $cover := "" -}}
+{{- with .Page.Params.cover }}{{ if reflect.IsMap . }}{{ $cover = .image }}{{ else }}{{ $cover = . }}{{ end }}{{ end -}}
+{{- with $imgs }}
+<div class="byobu" style="--panels: {{ $panels }}">
+  {{- range . }}
+  {{- if ne .Name $cover }}
+  {{- $big := .Resize "1800x webp q80" }}
+  {{- $alt := .Title | default "" }}
+  {{- if eq $alt .Name }}{{ $alt = "" }}{{ end }}
+  <figure class="byobu__panel">
+    <a href="{{ $big.RelPermalink }}">
+      {{ partial "picture.html" (dict "img" . "alt" $alt "sizes" "(min-width: 64rem) 22vw, 45vw" "widths" (slice 360 540 720)) }}
+    </a>
+    {{- with .Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}

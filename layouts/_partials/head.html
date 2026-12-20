@@ -1,0 +1,38 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{- $desc := "" }}
+{{- if .IsHome }}{{ $desc = site.Params.description }}{{ else }}{{ $desc = .Description | default (.Summary | plainify | htmlUnescape | truncate 140) | default site.Params.description }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<script>
+(function(){var d=document.documentElement;d.className=d.className.replace("no-js","js");try{var t=localStorage.getItem("pref-theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Noto+Serif+TC:wght@400;600&display=swap">
+<link rel="preload" href="{{ `/fonts/ritsu-display.woff2` | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $parts := slice (resources.Get "css/stamp.css") (resources.Get "css/tokens.css") (resources.Get "css/base.css") (resources.Get "css/ritsu.css") (resources.Get "css/syntax.css") }}
+{{- $css := $parts | resources.Concat "css/ritsu.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- with site.Params.assets }}
+<link rel="icon" href="{{ .favicon | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ .favicon16x16 | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ .favicon32x32 | relURL }}">
+<link rel="apple-touch-icon" href="{{ .apple_touch_icon | relURL }}">
+<link rel="mask-icon" href="{{ .safari_pinned_tab | relURL }}">
+{{- end }}
+<link rel="manifest" href="{{ `site.webmanifest` | relURL }}">
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+{{ partial "schema.html" . }}
+{{- if hugo.IsProduction }}{{ partial "google_analytics.html" . }}{{ end }}
+{{- if or .Params.mathjax site.Params.mathjax }}
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{{- end }}

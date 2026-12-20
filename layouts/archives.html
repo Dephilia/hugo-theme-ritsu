@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+<div class="container">
+  <section class="section" aria-labelledby="arch-title">
+    <header class="section__head">
+      <h1 class="section__title" id="arch-title">{{ .Title }}</h1>
+      <p class="section__note">{{ len $posts }} 篇，十二律為月</p>
+    </header>
+    <div class="ledger">
+      {{- range $posts.GroupByDate "2006" }}
+      <section class="ledger__year" aria-labelledby="y{{ .Key }}">
+        <h2 class="ledger__mark" id="y{{ .Key }}">{{ .Key }}<span class="ledger__count">{{ len .Pages }} 篇</span></h2>
+        <ol class="ledger__list">
+          {{- range .Pages }}
+          <li class="ledger__row">
+            <span class="ledger__lu">{{ partial "ritsu-month.html" .Date }}</span>
+            <time class="ledger__date" datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "01.02" }}</time>
+            <a class="ledger__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+          {{- end }}
+        </ol>
+      </section>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}
