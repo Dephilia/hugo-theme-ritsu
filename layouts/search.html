@@ -4,11 +4,11 @@
     <header class="section__head">
       <h1 class="section__title" id="seek-title">{{ .Title }}</h1>
     </header>
-    <form class="seek" role="search" action="{{ `/search/` | relLangURL }}" data-search data-index="{{ partial `search-index.html` . }}">
-      <label class="seek__label" for="seek-q">標題、摘要或內文</label>
+    <form class="seek" role="search" action="{{ `/search/` | relLangURL }}" data-search data-t-loading="{{ i18n `searchLoading` }}" data-t-failed="{{ i18n `searchFailed` }}" data-t-found="{{ i18n `searchFound` }}" data-t-none="{{ i18n `searchNone` }}" data-index="{{ partial `search-index.html` . }}">
+      <label class="seek__label" for="seek-q">{{ i18n "searchLabel" }}</label>
       <input class="seek__input" id="seek-q" name="q" type="search" autocomplete="off" placeholder="{{ .Params.placeholder | default `` }}">
       <p class="seek__status" role="status" aria-live="polite" data-search-status>
-        <noscript>搜尋需要 JavaScript，<a href="{{ `/archives/` | relLangURL }}">可改看全部的譜</a>。</noscript>
+        <noscript>{{ i18n "searchNoJS" }}<a href="{{ `/archives/` | relLangURL }}">{{ i18n "searchNoJSLink" }}</a></noscript>
       </p>
       <ol class="seek__results" data-search-results></ol>
     </form>

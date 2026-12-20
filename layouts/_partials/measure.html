@@ -6,12 +6,14 @@
 {{- $beat := div (float (sub $p.Date.Day 1)) (float (sub $days 1)) -}}
 {{- $lu := partial "ritsu-month.html" $p.Date -}}
 {{- $c := partial "cover.html" $p -}}
-{{- $label := printf "%s，%s" ($p.Date.Format "2006 年 1 月 2 日") $lu -}}
+{{- $label := printf "%s，%s" ($p.Date.Format (i18n "dateLong")) $lu -}}
 {{- $iso := $p.Date.Format "2006-01-02" -}}
 {{- $noteClass := "note" -}}
 {{- if ge $pitch 6 }}{{ $noteClass = printf "%s note--down" $noteClass }}{{ end -}}
 {{- if eq $pitch 11 }}{{ $noteClass = printf "%s note--ledger" $noteClass }}{{ end -}}
-<li class="measure{{ if .final }} measure--final{{ end }}">
+{{- $foreign := ne $p.Language.Lang site.Language.Lang -}}
+{{- $mclass := cond .final "measure measure--final" "measure" -}}
+<li class="{{ $mclass }}">
   {{- with .mark }}
   <time class="rehearsal" datetime="{{ . }}">{{ . }}</time>
   {{- end }}
@@ -30,6 +32,7 @@
       <time datetime="{{ $iso }}">{{ $p.Date.Format "2006.01.02" }}</time>
       <span class="measure__lu">{{ $lu }}</span>
     </span>
-    <span class="measure__title">{{ $p.Title }}</span>
+    <span class="measure__title" lang="{{ $p.Language.Locale }}">{{ $p.Title }}</span>
+    {{- if $foreign }}<span class="measure__lang">{{ $p.Language.Label }}</span>{{ end }}
   </a>
 </li>

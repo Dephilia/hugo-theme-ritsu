@@ -4,8 +4,8 @@
 <article class="piece container">
   <header class="piece__head">
     {{- if site.Params.ShowBreadCrumbs }}
-    <ol class="crumbs" aria-label="位置">
-      <li><a href="{{ `/` | relLangURL }}">首頁</a></li>
+    <ol class="crumbs" aria-label="{{ i18n `crumbs` }}">
+      <li><a href="{{ `/` | relLangURL }}">{{ i18n "home" }}</a></li>
       {{- with .Parent }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
     </ol>
     {{- end }}
@@ -14,8 +14,8 @@
     <p class="piece__meta">
       <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006.01.02" }}</time>
       <span class="measure__lu">{{ $lu }}</span>
-      {{- if site.Params.ShowReadingTime }}<span>約 {{ .ReadingTime }} 分鐘</span>{{ end }}
-      {{- with .Params.updated }}<span>更新於 <time datetime="{{ time.Format `2006-01-02` . }}">{{ time.Format "2006.01.02" . }}</time></span>{{ end }}
+      {{- if site.Params.ShowReadingTime }}<span>{{ i18n "readingTime" .ReadingTime }}</span>{{ end }}
+      {{- with .Params.updated }}<span>{{ i18n "updatedOn" }} <time datetime="{{ time.Format `2006-01-02` . }}">{{ time.Format "2006.01.02" . }}</time></span>{{ end }}
     </p>
     {{- end }}
   </header>
@@ -34,19 +34,19 @@
 
   {{- if and (.Param "showtoc") (gt (len .TableOfContents) 80) }}
   {{- if .Param "tocopen" }}
-  <details class="toc" open><summary>目次</summary>{{ .TableOfContents }}</details>
+  <details class="toc" open><summary>{{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>
   {{- else }}
-  <details class="toc"><summary>目次</summary>{{ .TableOfContents }}</details>
+  <details class="toc"><summary>{{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>
   {{- end }}
   {{- end }}
 
-  <div class="prose">
+  <div class="prose" lang="{{ .Language.Locale }}">
     {{ .Content }}
   </div>
 
   <footer class="coda">
     {{- with .GetTerms "tags" }}
-    <ul class="tags" aria-label="標籤">
+    <ul class="tags" aria-label="{{ i18n `tags` }}">
       {{- range . }}<li><a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
     </ul>
     {{- end }}
@@ -54,9 +54,9 @@
     {{- if and (.Param "ShowPostNavLinks") (eq .Type "posts") }}
     {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
     {{- if or $prev $next }}
-    <nav class="turn" aria-label="上下篇">
-      {{- with $next }}<a href="{{ .RelPermalink }}" rel="next"><span class="turn__label">前一篇</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
-      {{- with $prev }}<a class="turn__next" href="{{ .RelPermalink }}" rel="prev"><span class="turn__label">後一篇</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
+    <nav class="turn" aria-label="{{ i18n `postNav` }}">
+      {{- with $next }}<a href="{{ .RelPermalink }}" rel="next"><span class="turn__label">{{ i18n "prevPost" }}</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
+      {{- with $prev }}<a class="turn__next" href="{{ .RelPermalink }}" rel="prev"><span class="turn__label">{{ i18n "nextPost" }}</span><span class="turn__title">{{ .Title }}</span></a>{{ end }}
     </nav>
     {{- end }}
     {{- end }}

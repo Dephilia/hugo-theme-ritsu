@@ -1,7 +1,7 @@
 {{- if gt .TotalPages 1 }}
-<nav class="pager" aria-label="分頁">
-  {{- with .Prev }}<a href="{{ .URL }}" rel="prev">較新的譜</a>{{ else }}<span></span>{{ end }}
+<nav class="pager" aria-label="{{ i18n `pagination` }}">
+  {{- with .Prev }}<a href="{{ .URL }}" rel="prev">{{ i18n "newer" }}</a>{{ else }}<span></span>{{ end }}
   <span class="section__note">{{ .PageNumber }} / {{ .TotalPages }}</span>
-  {{- with .Next }}<a href="{{ .URL }}" rel="next">較舊的譜</a>{{ else }}<span></span>{{ end }}
+  {{- with .Next }}<a href="{{ .URL }}" rel="next">{{ i18n "older" }}</a>{{ else }}<span></span>{{ end }}
 </nav>
 {{- end }}

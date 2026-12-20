@@ -3,14 +3,14 @@
   <section class="section" aria-labelledby="tax-title">
     <header class="section__head">
       <h1 class="section__title" id="tax-title">{{ .Title }}</h1>
-      <p class="section__note">{{ len .Data.Terms }} 項</p>
+      <p class="section__note">{{ i18n "nTerms" (len .Data.Terms) }}</p>
     </header>
     <ul class="keys">
       {{- range .Data.Terms.ByCount }}
       <li class="keys__item">
         <a class="keys__link" href="{{ .Page.RelPermalink }}">
           <span class="keys__name">{{ .Page.Title }}</span>
-          <span class="keys__count">{{ .Count }} 篇</span>
+          <span class="keys__count">{{ i18n "nPosts" .Count }}</span>
         </a>
       </li>
       {{- end }}

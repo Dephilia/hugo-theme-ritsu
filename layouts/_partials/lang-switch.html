@@ -1,0 +1,14 @@
+{{- if gt (len hugo.Sites) 1 }}
+{{- $page := . }}
+<ul class="langs" aria-label="{{ i18n `languages` }}">
+  {{- range hugo.Sites }}
+  {{- $l := .Language }}
+  {{- $target := . }}
+  {{- $href := .Home.RelPermalink }}
+  {{- with where $page.AllTranslations "Language.Lang" $l.Lang }}{{ $href = (index . 0).RelPermalink }}{{ end }}
+  {{- $current := eq $l.Lang site.Language.Lang }}
+  {{- $aria := cond $current `true` `false` }}
+  <li><a class="langs__link" href="{{ $href }}" hreflang="{{ $l.Locale }}" lang="{{ $l.Locale }}" aria-current="{{ $aria }}">{{ $l.Label }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

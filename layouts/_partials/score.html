@@ -2,7 +2,7 @@
 {{- $pages := .pages -}}
 {{- $n := len $pages -}}
 {{- $final := .final -}}
-<ol class="score" aria-label="{{ .label | default `文章` }}">
+<ol class="score" aria-label="{{ .label | default (i18n `posts`) }}">
   {{- $prevYear := "" }}
   {{- range $i, $p := $pages }}
   {{- $y := $p.Date.Format "2006" }}

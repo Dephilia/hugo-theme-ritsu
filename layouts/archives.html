@@ -1,15 +1,15 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $posts := partial "posts.html" . }}
 <div class="container">
   <section class="section" aria-labelledby="arch-title">
     <header class="section__head">
       <h1 class="section__title" id="arch-title">{{ .Title }}</h1>
-      <p class="section__note">{{ len $posts }} 篇，十二律為月</p>
+      <p class="section__note">{{ i18n "archiveNote" (len $posts) }}</p>
     </header>
     <div class="ledger">
       {{- range $posts.GroupByDate "2006" }}
       <section class="ledger__year" aria-labelledby="y{{ .Key }}">
-        <h2 class="ledger__mark" id="y{{ .Key }}">{{ .Key }}<span class="ledger__count">{{ len .Pages }} 篇</span></h2>
+        <h2 class="ledger__mark" id="y{{ .Key }}">{{ .Key }}<span class="ledger__count">{{ i18n "nPosts" (len .Pages) }}</span></h2>
         <ol class="ledger__list">
           {{- range .Pages }}
           <li class="ledger__row">

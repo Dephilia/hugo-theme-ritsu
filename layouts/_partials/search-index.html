@@ -1,6 +1,6 @@
 {{- $out := slice -}}
-{{- range where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- range partial "posts.html" . -}}
 {{- $out = $out | append (dict "title" .Title "permalink" .Permalink "summary" (.Summary | plainify | htmlUnescape) "content" (.Plain | htmlUnescape) "date" (.Date.Format "2006-01-02")) -}}
 {{- end -}}
-{{- $res := $out | jsonify | resources.FromString "index.json" -}}
+{{- $res := $out | jsonify | resources.FromString (cond (eq site.Language.Lang hugo.Sites.Default.Language.Lang) "index.json" (printf "%s/index.json" site.Language.Lang)) -}}
 {{- return $res.RelPermalink -}}

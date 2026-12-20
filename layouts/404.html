@@ -1,9 +1,9 @@
 {{ define "main" }}
 <div class="container">
   <section class="rest" aria-labelledby="rest-title">
-    <h1 class="rest__title" id="rest-title">這一小節是休止符</h1>
-    <p>找不到這個頁面，這一頁只有一拍的安靜。</p>
-    <a class="button" href="{{ `/` | relLangURL }}">回到首頁</a>
+    <h1 class="rest__title" id="rest-title">{{ i18n "restTitle" }}</h1>
+    <p>{{ i18n "restBody" }}</p>
+    <a class="button" href="{{ `/` | relLangURL }}">{{ i18n "backHome" }}</a>
   </section>
 </div>
 {{ end }}

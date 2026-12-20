@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $posts := partial "posts.html" . }}
 {{- $pager := .Paginate $posts }}
 {{- $total := len $posts }}
 <div class="container">
@@ -10,22 +10,22 @@
       <p class="overture__lede">{{ site.Params.subtitle | default site.Params.description }}</p>
       <div class="overture__actions">
         {{- with index $posts 0 }}
-        <a class="button" href="{{ .RelPermalink }}">讀最新一篇</a>
+        <a class="button" href="{{ .RelPermalink }}">{{ i18n "readLatest" }}</a>
         {{- end }}
-        <a class="textlink" href="{{ `/archives/` | relLangURL }}">全部的譜</a>
+        <a class="textlink" href="{{ `/archives/` | relLangURL }}">{{ i18n "fullScore" }}</a>
       </div>
     </div>
     <div class="overture__key">
       <dl>
-        <dt>篇</dt><dd>{{ $total }}</dd>
-        {{- with index $posts 0 }}<dt>新</dt><dd><time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006.01.02" }}</time></dd>{{ end }}
-        <dt>始</dt><dd>{{ site.Params.since }}</dd>
+        <dt>{{ i18n "countPosts" }}</dt><dd>{{ $total }}</dd>
+        {{- with index $posts 0 }}<dt>{{ i18n "countLatest" }}</dt><dd><time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006.01.02" }}</time></dd>{{ end }}
+        <dt>{{ i18n "countSince" }}</dt><dd>{{ site.Params.since }}</dd>
       </dl>
     </div>
   </section>
   {{- end }}
-  <section class="section" aria-label="文章">
-    {{ partial "score.html" (dict "pages" $pager.Pages "final" (not $pager.HasNext) "label" "文章，依日期") }}
+  <section class="section" aria-label="{{ i18n `posts` }}">
+    {{ partial "score.html" (dict "pages" $pager.Pages "final" (not $pager.HasNext) "label" (i18n "postsByDate")) }}
     {{ partial "pager.html" $pager }}
   </section>
 </div>

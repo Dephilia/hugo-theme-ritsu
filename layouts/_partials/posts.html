@@ -1,0 +1,12 @@
+{{- /* Main-section pages for the current language, plus default-language pages that have no translation here. Returns Pages, newest first. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $own := where site.RegularPages "Type" "in" $sections -}}
+{{- $all := $own -}}
+{{- $default := hugo.Sites.Default -}}
+{{- if ne $lang $default.Language.Lang -}}
+  {{- range where $default.RegularPages "Type" "in" $sections -}}
+    {{- if not (where .Translations "Language.Lang" $lang) -}}{{- $all = $all | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $all.ByDate.Reverse -}}
