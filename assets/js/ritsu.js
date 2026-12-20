@@ -150,6 +150,59 @@ function initSearch() {
   }
 }
 
+function justify(grid) {
+  const items = [...grid.querySelectorAll(".tsuzuri__item")];
+  if (!items.length) return;
+  const css = getComputedStyle(grid);
+  const gap = parseFloat(css.columnGap) || 0;
+  const target = parseFloat(css.getPropertyValue("--row-px")) || 260;
+  const width = grid.clientWidth;
+  if (!width) return;
+  const ratios = items.map((li) => parseFloat(getComputedStyle(li).getPropertyValue("--r")) || 0.6667);
+  const total = ratios.reduce((a, b) => a + b, 0);
+  const rows = Math.min(items.length, Math.max(1, Math.round((total * target) / width)));
+  const cuts = [];
+  let acc = 0;
+  let next = 1;
+  ratios.forEach((r, k) => {
+    const before = acc;
+    acc += r;
+    const mark = (next * total) / rows;
+    if (next < rows && acc >= mark && k < ratios.length - 1) {
+      cuts.push(mark - before < acc - mark && k > (cuts.at(-1) ?? -1) + 0 && before > 0 ? k : k + 1);
+      next += 1;
+    }
+  });
+  const bounds = [0, ...cuts.filter((c, n, a) => c > (a[n - 1] ?? 0) && c < items.length), items.length];
+  for (let b = 0; b < bounds.length - 1; b += 1) {
+    const row = ratios.slice(bounds[b], bounds[b + 1]);
+    const sum = row.reduce((a, c) => a + c, 0);
+    const h = Math.min((width - gap * (row.length - 1)) / sum, target * 1.6);
+    row.forEach((r, n) => {
+      const li = items[bounds[b] + n];
+      li.style.flex = "none";
+      li.style.inlineSize = `${Math.floor(r * h * 100) / 100}px`;
+      li.style.blockSize = `${Math.floor(h * 100) / 100}px`;
+    });
+  }
+  grid.classList.add("is-justified");
+}
+
+function initJustify() {
+  const grids = [...document.querySelectorAll(".tsuzuri__grid")];
+  if (!grids.length) return;
+  const run = () => grids.forEach(justify);
+  run();
+  if ("ResizeObserver" in window) {
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(run);
+    });
+    grids.forEach((g) => ro.observe(g));
+  }
+}
+
 function initGallery() {
   const dialog = document.querySelector("[data-viewer]");
   const galleries = [...document.querySelectorAll("[data-gallery]")];
@@ -195,8 +248,14 @@ function initGallery() {
     img.width = it.w;
     img.height = it.h;
     img.alt = it.alt;
-    img.onload = () => img.classList.remove("is-loading");
-    img.src = it.full;
+    const done = () => {
+      if (img.dataset.want === it.full) img.classList.remove("is-loading");
+    };
+    img.dataset.want = it.full;
+    img.onload = done;
+    img.onerror = done;
+    if (img.getAttribute("src") !== it.full) img.src = it.full;
+    if (img.complete && img.naturalWidth) done();
     count.textContent = gallery.dataset.tOf.replace("{i}", index + 1).replace("{n}", items.length);
     caption.textContent = it.caption;
     exif.textContent = it.exif;
@@ -233,7 +292,7 @@ function initGallery() {
     opener?.focus({ preventScroll: true });
   });
 
-  const open = (g, i, trigger) => {
+  const open = (g, i, trigger, push = true) => {
     gallery = g;
     opener = trigger || null;
     items = [...g.querySelectorAll(".tsuzuri__link")].map((a) => ({
@@ -262,7 +321,7 @@ function initGallery() {
     );
     document.documentElement.classList.add("viewer-open");
     dialog.showModal();
-    if (!pushed) {
+    if (push && !pushed) {
       history.pushState({ viewer: true }, "");
       pushed = true;
     }
@@ -270,12 +329,6 @@ function initGallery() {
     if (opener) opener = items[i].link;
   };
 
-  addEventListener("popstate", () => {
-    if (dialog.open) {
-      pushed = false;
-      close();
-    }
-  });
 
   for (const g of galleries) {
     g.addEventListener("click", (e) => {
@@ -329,17 +382,35 @@ function initGallery() {
     tracking = false;
   });
 
-  const fromHash = () => {
-    const deep = location.hash.match(/^#(g\d+)-(\d+)$/);
-    if (!deep || dialog.open) return;
-    const g = document.getElementById(deep[1]);
-    if (g?.matches("[data-gallery]")) open(g, Math.min(Math.max(0, +deep[2] - 1), g.querySelectorAll(".tsuzuri__link").length - 1), null);
+  const target = () => {
+    const m = location.hash.match(/^#(g\d+)-(\d+)$/);
+    const g = m && document.getElementById(m[1]);
+    if (!g?.matches("[data-gallery]")) return null;
+    const n = g.querySelectorAll(".tsuzuri__link").length;
+    return { g, i: Math.min(Math.max(0, +m[2] - 1), n - 1) };
   };
-  addEventListener("hashchange", fromHash);
-  fromHash();
+  const sync = () => {
+    const t = target();
+    if (!t) {
+      if (dialog.open) {
+        pushed = false;
+        close();
+      }
+      return;
+    }
+    if (dialog.open && gallery === t.g) {
+      if (t.i !== index) show(t.i);
+      return;
+    }
+    open(t.g, t.i, null, false);
+  };
+  addEventListener("popstate", sync);
+  addEventListener("hashchange", sync);
+  sync();
 }
 
 initModeToggle();
 initLangMenu();
 initSearch();
+initJustify();
 initGallery();

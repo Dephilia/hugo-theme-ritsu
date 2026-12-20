@@ -9,11 +9,27 @@ Every post is one bar of a score. Its note is pitched by the 律 that governs th
 - Home: posts on a staff, a rehearsal mark per year, final bar line on the last post
 - Archives: years as marks, months named by the twelve 律
 - Single: portrait covers sit beside the title (stacked on phones), landscape covers run full width; TOC when there are three or more headings
-- `{{< gallery >}}` shortcode (綴, tsuzuri): justified rows from each photo's real ratio, click opens a same-page viewer (native `<dialog>`, arrows/swipe, thumbnails strip, double-tap zoom, info panel from EXIF, deep link `#g0-3`, back button closes). The cover leads the set, and gallery pages show no separate cover image. Params: `match` glob, `cover="false"` to leave the cover out
+- `{{< gallery >}}` shortcode (綴, tsuzuri): any number per post, between paragraphs. Rows are justified from each photo's real ratio. A click opens a same-page viewer (native `<dialog>`, arrows/swipe, thumbnail strip, double-tap zoom, EXIF info panel, deep link `#g1-3`, back button closes); the whole photo always fits the screen.
 - Enter animation on home: staff → notes → portrait frames → 律 seal, once per session; tap or any key skips; off for reduced motion and no-JS
 - Light and dark (晝/夜 toggle, follows system by default), all colours in OKLCH tokens
 - Search over `index.json`, no external library
 - Built against [Hallmark](https://github.com/nutlope/hallmark) design gates; the stamp is the first lines of `assets/css/stamp.css`
+
+## Galleries in a post
+
+Put the photos in the post's bundle folder and name them where they belong:
+
+```markdown
+Some text.
+
+{{< gallery "a.jpg" "b.jpg" "c.jpg" >}}
+
+More text.
+
+{{< gallery "shoot2/*.jpg" >}}
+```
+
+Arguments are file names or globs, kept in the order given. With no arguments the gallery takes every image in the bundle except the cover. To keep the cover for lists and link previews but not show it above the text, set `cover.hiddenInSingle: true`.
 
 ## Languages
 

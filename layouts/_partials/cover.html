@@ -1,5 +1,5 @@
 {{- /* Returns dict: img (processed resource or nil), portrait (bool), alt. Context: page. */ -}}
-{{- $out := dict "img" nil "portrait" false "alt" "" "w" 0 "h" 0 -}}
+{{- $out := dict "img" nil "portrait" false "alt" "" "w" 0 "h" 0 "hiddenInSingle" false -}}
 {{- with .Params.cover -}}
   {{- $src := "" -}}
   {{- if reflect.IsMap . }}{{ $src = .image }}{{ else }}{{ $src = . }}{{ end -}}
@@ -9,6 +9,6 @@
       {{- $out = merge $out (dict "img" . "portrait" (gt .Height .Width) "w" .Width "h" .Height) -}}
     {{- end -}}
   {{- end -}}
-  {{- if reflect.IsMap . }}{{ with .alt }}{{ $out = merge $out (dict "alt" .) }}{{ end }}{{ end -}}
+  {{- if reflect.IsMap . }}{{ with .alt }}{{ $out = merge $out (dict "alt" .) }}{{ end }}{{ with .hiddenInSingle }}{{ $out = merge $out (dict "hiddenInSingle" true) }}{{ end }}{{ end -}}
 {{- end -}}
 {{- return $out -}}
