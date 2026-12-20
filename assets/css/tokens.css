@@ -42,6 +42,14 @@
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
 
+  --viewer-bg: oklch(14% 0.02 258);
+  --viewer-panel: oklch(19% 0.025 258 / 0.94);
+  --viewer-chip: oklch(100% 0 0 / 0.1);
+  --viewer-rule: oklch(100% 0 0 / 0.22);
+  --viewer-ink: oklch(95% 0.008 235);
+  --viewer-muted: oklch(76% 0.015 240);
+  --viewer-focus: oklch(82% 0.1 228);
+
   --code-bg: light-dark(oklch(23% 0.022 258), oklch(16% 0.03 258));
   --code-ink: oklch(92% 0.01 240);
   --code-comment: oklch(70% 0.02 245);

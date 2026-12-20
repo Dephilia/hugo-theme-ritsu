@@ -5,12 +5,13 @@
 </head>
 <body class="kind-{{ .Kind }}{{ with .Layout }} layout-{{ . }}{{ end }}">
 {{- if .IsHome }}{{ partial "intro.html" . }}{{ end }}
-<a class="skip" href="#main">跳至內容</a>
+<a class="skip" href="#main">{{ i18n "skip" }}</a>
 {{ partial "header.html" . }}
 <main id="main">
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{- if .Store.Get "tsuzuri-viewer" }}{{ partial "viewer.html" . }}{{ end }}
 {{ $js := resources.Get "js/ritsu.js" | js.Build (dict "minify" true) | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

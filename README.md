@@ -9,11 +9,15 @@ Every post is one bar of a score. Its note is pitched by the 律 that governs th
 - Home: posts on a staff, a rehearsal mark per year, final bar line on the last post
 - Archives: years as marks, months named by the twelve 律
 - Single: 掛軸 for portrait covers, framed print for landscape, TOC, share, prev/next
-- `{{< byobu >}}` shortcode: folding-screen gallery from page-bundle images (`match`, `panels`)
+- `{{< gallery >}}` shortcode (綴, tsuzuri): justified rows from each photo's real ratio, click opens a same-page viewer (native `<dialog>`, arrows/swipe, thumbnails strip, double-tap zoom, info panel from EXIF, deep link `#g0-3`, back button closes). Params: `match` glob, `cover="true"` to include the cover
 - Enter animation on home: staff → notes → portrait frames → 律 seal, once per session; tap or any key skips; off for reduced motion and no-JS
 - Light and dark (晝/夜 toggle, follows system by default), all colours in OKLCH tokens
 - Search over `index.json`, no external library
 - Built against [Hallmark](https://github.com/nutlope/hallmark) design gates; the stamp is the first lines of `assets/css/stamp.css`
+
+## Languages
+
+UI strings live in `i18n/` (zh-tw, en, ja). Pages in a non-default language list their own translations plus untranslated posts from the default language, marked with its label. The header shows a language switch when the site has more than one language.
 
 ## Install
 
